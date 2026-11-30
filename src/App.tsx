@@ -26,33 +26,43 @@ const Spark = ({ className = "" }: { className?: string }) => (
 const projects = [
   {
     number: "01",
-    title: "PassOP",
-    category: "React · Express · MongoDB · Docker",
+    title: "Distributed Cloud Storage",
+    category: "Go · PostgreSQL · Docker",
     description:
-      "A secure credential manager with AES-GCM encryption, Argon2id hashing, breach detection, and automated deployment.",
-    color: "#f0a8c1",
-    visual: "daylight",
-    href: "https://github.com/chynphie/passop_mongo",
+      "An S3-inspired object storage backend with chunked uploads, integrity checks, synchronous replication, fallback reads, and automatic repair.",
+    color: "#b6d8f2",
+    visual: "storage",
+    href: "https://github.com/chynphie/distributed-cloud-storage-system",
   },
   {
     number: "02",
-    title: "Dev Agent",
-    category: "TypeScript · AI · Validation pipelines",
+    title: "Notes",
+    category: "Quartz · TypeScript · LaTeX",
     description:
-      "An autonomous, spec-driven development agent that automated 10+ workflows and improved engineering efficiency by 30%.",
-    color: "#b6d8f2",
-    visual: "common",
-    href: "mailto:s24yang@uwaterloo.ca?subject=Let's talk about your autonomous development agent",
+      "A digital garden of University of Waterloo course notes and review guides, with linked ideas, theorem callouts, and mathematical notation.",
+    color: "#efc96a",
+    visual: "notes",
+    href: "https://github.com/chynphie/notes",
   },
   {
     number: "03",
-    title: "Scheduling Hub",
-    category: "Next.js · Entra ID · NGINX",
+    title: "Meal Planner",
+    category: "Expo · React Native · TypeScript",
     description:
-      "A production scheduling system with enterprise SSO that improved on-time delivery by 35% and cut manual coordination by 30%.",
-    color: "#efc96a",
-    visual: "field",
-    href: "mailto:s24yang@uwaterloo.ca?subject=Let's talk about your scheduling system",
+      "A mobile meal planning project built with Expo and TypeScript, designed for iOS and Android.",
+    color: "#c8d6b0",
+    visual: "meal",
+    href: "https://github.com/chynphie/meal-planner-mobile",
+  },
+  {
+    number: "04",
+    title: "Password Manager",
+    category: "React · Express · MongoDB · Docker",
+    description:
+      "A credential manager with AES-GCM encryption, password strength analysis, breach detection, and a configurable password generator.",
+    color: "#f0a8c1",
+    visual: "daylight",
+    href: "https://github.com/chynphie/passop_mongo",
   },
 ];
 
@@ -110,21 +120,13 @@ function ProjectVisual({ type }: { type: string }) {
     );
   }
 
-  if (type === "common") {
+  if (type === "storage") {
     return (
       <div className="project-art common-art">
-        <span className="community-type">DEV</span>
-        <span className="community-type second">AGENT</span>
-        <div className="community-card one">
-          SPEC
-          <br />
-          DRIVEN
-        </div>
-        <div className="community-card two">
-          VALIDATE
-          <br />
-          &amp; ITERATE
-        </div>
+        <span className="community-type">CLOUD</span>
+        <span className="community-type second">STORAGE</span>
+        <div className="community-card one">REPLICATE<br />&amp; VERIFY</div>
+        <div className="community-card two">RECOVER<br />&amp; REPAIR</div>
         <div className="community-dot" />
       </div>
     );
@@ -133,13 +135,13 @@ function ProjectVisual({ type }: { type: string }) {
   return (
     <div className="project-art field-art">
       <div className="field-copy">
-        <span>SCHEDULING HUB</span>
+        <span>{type === "notes" ? "CHYNPHIE’S NOTES" : "MEAL PLANNER"}</span>
         <h3>
-          Ship on
+          {type === "notes" ? "Ideas," : "Plan well."}
           <br />
-          time.
+          {type === "notes" ? "connected." : "Eat well."}
         </h3>
-        <p>SSO · REAL TIME</p>
+        <p>{type === "notes" ? "MATH · CODE · CURIOSITY" : "EXPO · REACT NATIVE"}</p>
       </div>
       <div className="field-photo">
         <div className="field-sun" />
@@ -250,8 +252,8 @@ export default function App() {
 
         <section className="work section-pad" id="work" aria-labelledby="work-title">
           <div className="section-heading">
-            <span className="eyebrow">Selected builds · 2024–26</span>
-            <h2 id="work-title">Engineering with measurable impact.</h2>
+            <span className="eyebrow">Selected GitHub projects</span>
+            <h2 id="work-title">A few things I’ve built.</h2>
           </div>
           <div className="project-list">
             {projects.map((project) => (
